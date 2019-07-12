@@ -30,6 +30,7 @@ void noPassCallBack(int type,
 |   2    | 非法token,token提取失败 |
 |   3    |      授权验证拦截       |
 |   4    |    权限不足,拒绝访问    |
+|   5    |      token已经过期      |
 
 
 
@@ -37,7 +38,7 @@ void noPassCallBack(int type,
 
 提供给调度者的检测用户是否合法的接口
 当用户每次请求时进入安全监测时会调用该接口。
-**注意：返回null表示本次检测不通过，框架自动进行拦截。**
+**注意：返回null表示本次检测不通过，框架自动进行拦截，回调noPassCallBack方法type值为5。**
 
 ```java
 QmUserInfo authorizationUserInfo(QmUserInfo qmUserInfo, 

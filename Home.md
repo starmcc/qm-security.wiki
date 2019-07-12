@@ -14,7 +14,7 @@
 <dependency>
     <groupId>com.starmcc</groupId>
     <artifactId>qm-security</artifactId>
-    <version>x.x.x</version>
+    <version>1.0.2</version>
 </dependency>
 ```
 
@@ -71,6 +71,7 @@ public class SecurityConfig implements WebMvcConfigurer {
 > 创建自定义的`MyRealm`并实现`QmSecurityRealm`接口
 
 ```java
+@Component
 public class MyRealm implements QmSecurityRealm {
 
     @Override
@@ -148,5 +149,5 @@ public String login(@QmBody String username, @QmBody String password) {
 ## **Step.5** - 进入开发
 
 1. 访问其他接口时，请求中的`header`附加`token`参数。
-2. `token`校验失败，授权失败，URI授权失败，都会直接被拦截，同时回调`MyRealm`的`noPassCallBack`方法，`type`为对应的值。
+2. `token`校验失败，授权失败，URI授权失败，过期，都会直接被拦截，同时回调`MyRealm`的`noPassCallBack`方法，`type`为对应的值。
 3. 详细请参照[Realm认证回调帮助文档](https://github.com/starmcc/qm-security/wiki/realm)
